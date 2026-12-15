@@ -5,7 +5,7 @@ local function sidebar_width()
   if screen_width > 200 then
     return math.floor(screen_width * 0.15)
   else
-    return math.floor(screen_width * 0.25)
+    return math.floor(screen_width * 0.17)
   end
 end
 
