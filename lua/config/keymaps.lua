@@ -13,6 +13,15 @@ vim.keymap.set("n", "gx", function()
   end
 end, { desc = "Open URL on line" })
 
+-- c/C 不覆盖剪贴板（clipboard=unnamedplus 下 ci" 会把旧内容写进系统剪贴板）。
+-- 用 expr 而不是直接映射成 "_c：显式指定寄存器（如 "aciw）时保持原行为。
+for _, key in ipairs({ "c", "C" }) do
+  vim.keymap.set({ "n", "x" }, key, function()
+    local reg = vim.v.register
+    return (reg == "+" or reg == '"') and '"_' .. key or key
+  end, { expr = true, desc = "Change without yanking" })
+end
+
 -- 终端模式下也能用 <C-h/j/k/l> 切窗口（先退出 terminal 模式再跳）
 -- 方便从 CodeCompanion CLI / ClaudeCode 终端一键切回代码窗口。
 -- 只设为 buffer-local，且只给 AI CLI 终端：全局映射会抢走 fzf / yazi 等
