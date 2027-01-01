@@ -14,22 +14,30 @@ return {
         -- PHP: not configured by LazyVim out of the box.
         php = { "php_cs_fixer" },
         -- Rust uses rustfmt via rustaceanvim, no conform entry needed.
-        -- Markdown: the mkdocs docs need 4-space nested-list indentation, which
-        -- prettier collapses to 2. Use mdformat (+ mdformat-mkdocs) only under
-        -- these docs trees; everywhere else keep LazyVim's markdown defaults.
-        -- Add more roots to mkdocs_roots as needed (trailing slash required).
+        -- Markdown: mkdocs docs need 4-space nested-list indentation, which
+        -- prettier collapses to 2. Use mdformat (+ mdformat-mkdocs) for files
+        -- under a mkdocs docs tree; everywhere else keep prettier.
+        -- A docs tree is either `<project>/docs/` where the project root has a
+        -- mkdocs.yml, or one of the explicit roots below (relative to $HOME)
+        -- for projects without that marker.
         markdown = function(bufnr)
-          local mkdocs_roots = {
-            "/Users/xinyu/Workspace/leetcode/docs/",
-            "/Users/xinyu/Workspace/readings/docs/",
-          }
-          local path = vim.api.nvim_buf_get_name(bufnr)
-          for _, root in ipairs(mkdocs_roots) do
-            if path:sub(1, #root) == root then
+          local path = vim.fs.normalize(vim.api.nvim_buf_get_name(bufnr))
+          local roots = {}
+          local project = vim.fs.root(bufnr, { "mkdocs.yml", "mkdocs.yaml" })
+          if project then
+            roots[#roots + 1] = project .. "/docs/"
+          end
+          for _, rel in ipairs({ "Workspace/leetcode/docs", "Workspace/readings/docs" }) do
+            roots[#roots + 1] = vim.fs.normalize("~/" .. rel) .. "/" -- normalize drops the trailing slash
+          end
+          for _, root in ipairs(roots) do
+            if vim.startswith(path, root) then
               return { "mdformat", "autocorrect" }
             end
           end
-          return { "prettier", "markdownlint-cli2", "markdown-toc", "autocorrect" }
+          -- markdownlint-cli2 is left out on purpose: LazyVim only runs it when
+          -- there are markdownlint diagnostics, and that linter is disabled here.
+          return { "prettier", "markdown-toc", "autocorrect" }
         end,
       },
       formatters = {
