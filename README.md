@@ -11,6 +11,8 @@
 
 - [Vim](./docs/vim.md)
 
+- [Vim 练习题](./docs/vim-drill.md)：`:VimDrill`，在 Neovim 里做题，自动判题
+
 - [LazyVim](./docs/lazyvim.md)
 
 - LazyGit / LazyDocker / Yazi / fzf：见 dotfiles 仓库的 `docs/`（`chezmoi cd` 进入）
