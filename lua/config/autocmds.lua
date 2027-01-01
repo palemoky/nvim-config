@@ -6,11 +6,11 @@
 --
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
--- ~/.config/nvim/init.lua
 
 -- LazyVim 默认对 markdown 等开启 spell，会把中文及夹杂的英文词都画上波浪线。
 -- 重建该组：保留 wrap，但对 markdown 关闭 spell（其他文本类型仍保留拼写检查）。
-vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+-- pcall：LazyVim 哪天改名或删掉这个组时，不至于让本文件后面的内容都不执行。
+pcall(vim.api.nvim_del_augroup_by_name, "lazyvim_wrap_spell")
 vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("wrap_spell", { clear = true }),
     pattern = { "text", "plaintex", "typst", "gitcommit", "markdown" },
