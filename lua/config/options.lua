@@ -12,31 +12,31 @@ vim.g.loaded_ruby_provider = 0
 -- 让 yank 的内容进入「本地终端」的剪贴板，而不是远端机器的。
 -- 需显式指定：远端是 macOS 时 Neovim 会优先选中 pbcopy，不会自动启用 OSC 52。
 if vim.env.SSH_CONNECTION or vim.env.SSH_TTY then
-  local osc52 = require("vim.ui.clipboard.osc52")
-  local cache = {}
+    local osc52 = require("vim.ui.clipboard.osc52")
+    local cache = {}
 
-  local function copy(reg)
-    local send = osc52.copy(reg)
-    return function(lines, regtype)
-      cache[reg] = { lines, regtype }
-      send(lines)
+    local function copy(reg)
+        local send = osc52.copy(reg)
+        return function(lines, regtype)
+            cache[reg] = { lines, regtype }
+            send(lines)
+        end
     end
-  end
 
-  -- 粘贴只取 Neovim 内最近一次复制的内容，不向终端查询：多数终端禁止或会弹窗确认
-  -- OSC 52 读取，查询会卡住。要粘贴本地剪贴板，用终端自带的粘贴（Cmd+V）。
-  local function paste(reg)
-    return function()
-      return cache[reg] or { { "" }, "v" }
+    -- 粘贴只取 Neovim 内最近一次复制的内容，不向终端查询：多数终端禁止或会弹窗确认
+    -- OSC 52 读取，查询会卡住。要粘贴本地剪贴板，用终端自带的粘贴（Cmd+V）。
+    local function paste(reg)
+        return function()
+            return cache[reg] or { { "" }, "v" }
+        end
     end
-  end
 
-  vim.g.clipboard = {
-    name = "OSC 52 (copy only)",
-    copy = { ["+"] = copy("+"), ["*"] = copy("*") },
-    paste = { ["+"] = paste("+"), ["*"] = paste("*") },
-  }
-  vim.opt.clipboard = "unnamedplus" -- LazyVim 在 SSH 下会置空，这里恢复
+    vim.g.clipboard = {
+        name = "OSC 52 (copy only)",
+        copy = { ["+"] = copy("+"), ["*"] = copy("*") },
+        paste = { ["+"] = paste("+"), ["*"] = paste("*") },
+    }
+    vim.opt.clipboard = "unnamedplus" -- LazyVim 在 SSH 下会置空，这里恢复
 end
 
 -- 显式用 snacks 作为搜索选择器（<leader><space> 等）。

@@ -23,11 +23,11 @@ vim.api.nvim_create_autocmd("FileType", {
 -- Vim 练习器：`:VimDrill` 打开菜单，也可以直接 `:VimDrill random`、`:VimDrill module textobjects` 等。
 -- 实现在 lua/drill/，用到时才加载。用法见 docs/vim-drill.md。
 vim.api.nvim_create_user_command("VimDrill", function(opts)
-  require("drill").command(opts)
+    require("drill").command(opts)
 end, {
-  nargs = "*",
-  desc = "Vim 练习题",
-  complete = function(arglead, cmdline)
-    return require("drill").complete(arglead, cmdline)
-  end,
+    nargs = "*",
+    desc = "Vim 练习题",
+    complete = function(arglead, cmdline)
+        return require("drill").complete(arglead, cmdline)
+    end,
 })
