@@ -6,8 +6,5 @@ return {
     event = "VeryLazy",
     -- restore_state：注册 SessionLoadPost 钩子，恢复会话时把 tab↔buffer 归属重建出来。
     opts = { restore_state = true },
-    config = function(_, opts)
-      require("scope").setup(opts)
-    end,
   },
 }

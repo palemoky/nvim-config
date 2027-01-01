@@ -79,9 +79,10 @@ return {
           show_presets = false,
         },
 
-        -- 内置的 claude_code ACP adapter 已经会读取 CLAUDE_CODE_OAUTH_TOKEN
-        -- 并在缺失时报错、存在时写入 vim.env，所以这里不需要覆写 auth。
-        -- 只在确实要改 command / 参数时才 extend。
+        -- 这个空的 extend 不能删：上面 show_presets = false 会把内置 adapter 全部拿掉，
+        -- 要靠它把 claude_code 重新登记回来，否则 chat 找不到 adapter。
+        -- 内置的 claude_code 已经会读取 CLAUDE_CODE_OAUTH_TOKEN（缺失时报错、
+        -- 存在时写入 vim.env），所以不需要覆写 auth；要改 command / 参数时在这里加。
         claude_code = function()
           return require("codecompanion.adapters").extend("claude_code", {})
         end,
