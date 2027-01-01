@@ -368,6 +368,7 @@ $$
 
 - `default_im_select` 设为普通模式要切到的英文键盘 key（`com.apple.keylayout.ABC`）。
 - 事件：`InsertLeave` / `CmdlineLeave` 切英文，`InsertEnter` 恢复之前输入法。
+- 插件在 `VeryLazy` 加载，加载后立即切一次英文，所以刚打开 Neovim 时即使停在中文输入法，普通模式的命令也能用。
 - 排查时先确认两件事：`which macism` 能找到、`ls ~/.local/share/nvim/lazy/im-select.nvim` 已安装；再看 `:messages` 有无报错。
 
 ---
