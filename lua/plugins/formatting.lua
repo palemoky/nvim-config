@@ -1,4 +1,4 @@
--- Explicit formatter / linter setup for the languages I use.
+-- Explicit formatter setup for the languages I use (linters live in linting.lua).
 -- The LazyVim lang extras already pull in most of these tools; this file makes
 -- the choices explicit and fills the gaps (e.g. PHP has no formatter by default).
 return {
@@ -54,18 +54,6 @@ return {
           command = "autocorrect",
           args = { "--stdin", "--type", "markdown" },
         },
-      },
-    },
-  },
-
-  -- Linters (nvim-lint)
-  {
-    "mfussenegger/nvim-lint",
-    opts = {
-      linters_by_ft = {
-        go = { "golangcilint" },
-        php = { "phpstan" },
-        -- Python diagnostics come from the ruff LSP; Rust from rust-analyzer/clippy.
       },
     },
   },
